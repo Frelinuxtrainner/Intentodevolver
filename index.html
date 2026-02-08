@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Yorleidys Parra</title>
+    <style>
+        /* Reset y estilos base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: #f0faff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bg-heart {
+            position: absolute;
+            color: rgba(135, 206, 235, 0.5);
+            pointer-events: none;
+            z-index: 0;
+            animation: moveUp 6s linear infinite;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(135, 206, 235, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+            border: 2px solid #bde0fe;
+        }
+
+        h1 { color: #ff4d6d; font-size: 1.8rem; margin-bottom: 20px; }
+        p { color: #590d22; font-size: 1.1rem; line-height: 1.6; margin-bottom: 10px; }
+        
+        .step { display: none; }
+        .active { display: block !important; animation: fadeIn 0.8s forwards; }
+
+        .esposa-text {
+            font-size: 1.8rem;
+            color: #48cae4;
+            font-weight: bold;
+            margin: 15px 0 5px 0;
+            display: block;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .img-recuerdo {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin: 15px 0;
+            box-shadow: 0 4px 12px rgba(72, 202, 228, 0.2);
+            border: 3px solid #caf0f8;
+            display: block;
+        }
+
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+            display: inline-block;
+        }
+
+        button:hover { background: #c9184a; transform: scale(1.05); }
+
+        .names-footer {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px dashed #bde0fe;
+            font-style: italic;
+            color: #90e0ef;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart-red {
+            position: absolute;
+            color: #ff4d6d;
+            pointer-events: none;
+            z-index: 5;
+            animation: moveUp 4s linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musicaAudio" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div id="step1" class="step active">
+            <h1>Hola Yorleidys... ❤️</h1>
+            <p>Rainny Terán tiene algo muy especial que decirte.</p>
+            <p><strong>¿Estás lista para el mensaje?</strong></p>
+            <button onclick="comenzarExperiencia()">Sí, estoy lista</button>
+        </div>
+
+        <div id="step2" class="step">
+            <h1>Algo que no ha cambiado</h1>
+            <p>A pesar de este tiempo separados, en mi corazón y mi vida todavía te tengo guardada como:</p>
+            <span class="esposa-text">"Esposa mía🩵♾️"</span>
+            <img src="nosotros.jpg" alt="Para mi esposa" class="img-recuerdo">
+            <button onclick="nextStep(3)">Continuar</button>
+        </div>
+
+        <div id="step3" class="step">
+            <h1>Una reflexión... 🏎️</h1>
+            <p>Dicen que en el amor y en las carreras, un segundo de distracción puede causar el peor de los choques.</p>
+            <p>Yo me distraje con mis propias inseguridades y permití que los celos tomaran el volante, provocando que nos estrelláramos cuando más velocidad llevábamos.</p>
+            <button onclick="nextStep(4)">Siguiente</button>
+        </div>
+
+        <div id="step4" class="step">
+            <h1>Culpa Tuya...</h1>
+            <p>Perderte por mis miedos fue mi mayor error, mi propia 'Culpa Tuya'. Me convertí en ese Nick que se alejaba de la luz por no saber gestionar lo que sentía, sin darme cuenta de que al intentar proteger lo nuestro, lo estaba asfixiando.</p>
+            <button onclick="nextStep(5)">Siguiente</button>
+        </div>
+
+        <div id="step5" class="step">
+            <h1>Culpa Nuestra ✨</h1>
+            <p>Pero hoy no quiero hablar de lo que nos rompió, sino de lo que nos puede reconstruir. He entendido, como ellos aprendieron en su 'Culpa Nuestra', que el amor de verdad no es una jaula, sino un lugar seguro.</p>
+            <p>He pasado este tiempo trabajando en mis sombras para ser esa versión que mereces.</p>
+            <button onclick="nextStep(6)">Siguiente</button>
+        </div>
+
+        <div id="step6" class="step">
+            <h1>Mi promesa</h1>
+            <p>Superemos las sombras de nuestro pasado. Permíteme demostrarte que he aprendido la lección y que mi única meta hoy es construir un futuro donde la confianza sea nuestra única regla.</p>
+            <p>Te quiero, y esta vez, prometo que será de la manera correcta.</p>
+            <button onclick="nextStep(7)">Continuar</button>
+        </div>
+
+        <div id="step7" class="step">
+            <h1>Mi pregunta para ti</h1>
+            <p>Sé que hemos tenido obstáculos, pero mi amor por ti es más fuerte que todo eso.</p>
+            <p><strong>¿Será que podemos volver a intentarlo y superarlos juntos?</strong></p>
+            <button onclick="final()">Sí, quiero intentarlo ❤️</button>
+        </div>
+
+        <div id="step8" class="step">
+            <h1>¡Gracias Yorleidys! 🌹</h1>
+            <p>Me haces el hombre más feliz del mundo. Prometo que lucharemos por lo nuestro.</p>
+            <p>Te amo con toda mi alma.</p>
+            <p><strong>Desbloqueame de las Redes, Extraño Verte.</strong></p>
+            <div class="names-footer">
+                Para: Yorleidys Parra<br>De: Rainny Terán
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('musicaAudio');
+
+        function crearCorazonesCelestes() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '🩵';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+
+        setInterval(crearCorazonesCelestes, 500);
+
+        function comenzarExperiencia() {
+            audio.play().catch(e => console.log("Audio interactivo requerido"));
+            nextStep(2);
+        }
+
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            const currentStep = document.getElementById('step' + stepNumber);
+            if(currentStep) currentStep.classList.add('active');
+        }
+
+        function final() {
+            nextStep(8); // Salta al último paso
+            lanzarCorazonesRojos();
+        }
+
+        function lanzarCorazonesRojos() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-red');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '100vh';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 4000);
+            }, 200);
+        }
+    </script>
+</body>
+</html>
